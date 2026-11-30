@@ -1,0 +1,4 @@
+config.env
+build/
+debug.log
+error.log 
