@@ -16,6 +16,7 @@ public class Main {
         Thread.sleep(10000);
         dr.findElement(By.xpath("//*[@id=\"form\"]/div/div/div[3]/div/form/button")).click();
 
+        dr.quit();
 
     }
 }
