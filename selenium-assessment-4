@@ -1,0 +1,53 @@
+package org.example;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.Select;
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://the-internet.herokuapp.com/");
+
+        driver.findElement(By.xpath("//*[@id=\"content\"]/ul/li[44]/a")).click();
+
+        driver.findElement(By.xpath("//*[@id=\"first-name\"]")).sendKeys("Bhupesh");
+
+        driver.findElement(By.xpath("//*[@id=\"last-name\"]")).sendKeys("R");
+
+        driver.findElement(By.xpath("//*[@id=\"large-form\"]/fieldset[1]/input[3]")).sendKeys("bhupeshr.1230@gmail.com");
+
+        driver.findElement(By.xpath("//*[@id=\"large-form\"]/fieldset[1]/input[4]")).sendKeys("Bhupesh@2005");
+
+        driver.findElement(By.xpath("//*[@id=\"birthday\"]")).sendKeys("30-12-2005");
+
+        driver.findElement(By.xpath("//*[@id=\"large-form\"]/fieldset[2]/div/div[2]/div/div/input")).sendKeys("21");
+
+        Select country = new Select(driver.findElement(By.xpath("//*[@id=\"country\"]")));
+        country.selectByContainsVisibleText("India");
+
+        Select language = new Select(driver.findElement(By.xpath("//*[@id=\"large-form\"]/fieldset[2]/select[2]")));
+        language.selectByContainsVisibleText("English");
+
+        driver.findElement(By.xpath("//*[@id=\"large-form\"]/fieldset[3]/input[1]")).click();
+
+        driver.findElement(By.xpath("//*[@id=\"large-form\"]/fieldset[3]/input[4]")).click();
+
+        driver.findElement(By.xpath("//*[@id=\"terms\"]")).click();
+
+        driver.findElement(By.xpath("//*[@id=\"submit\"]")).click();
+
+        Thread.sleep(500);
+
+        driver.navigate().back();
+        driver.navigate().back();
+
+        driver.findElement(By.xpath("//*[@id=\"content\"]/ul/li[28]/a")).click();
+
+        WebElement upload = driver.findElement(By.xpath("//*[@id=\"file-upload\"]"));
+        upload.sendKeys("C:\\Users\\Acer\\Downloads\\CT20244508144_HackQuest11_Report.docx");
+
+        driver.findElement(By.xpath("//*[@id=\"file-submit\"]")).click();
+    }
+    }
