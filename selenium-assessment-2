@@ -1,0 +1,21 @@
+package org.example;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException{
+        WebDriver dr = new ChromeDriver();
+        dr.get("https://www.automationexercise.com/");
+        dr.findElement(By.xpath("//*[@id=\"header\"]/div/div/div/div[2]/div/ul/li[4]/a")).click();
+
+        dr.findElement(By.xpath("//*[@id=\"form\"]/div/div/div[3]/div/form/input[2]")).sendKeys("Bhupesh");
+
+        dr.findElement(By.xpath("//*[@id=\"form\"]/div/div/div[3]/div/form/input[3]")).sendKeys("bhupesh12@gmail.com");
+
+        Thread.sleep(10000);
+        dr.findElement(By.xpath("//*[@id=\"form\"]/div/div/div[3]/div/form/button")).click();
+
+
+    }
+}
